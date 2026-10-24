@@ -27,14 +27,14 @@ All three simultaneously if you want. Or any combination. Your call.
 
 ## Features
 
-- ✅ **TIFF 16-bit** — `uint16`, zero compression (`IMWRITE_TIFF_COMPRESSION = 1`), full `0–65535` range
-- ✅ **EXR 32-bit float** — true HDR, `float32`, full linear light data preserved
-- ✅ **Full batch support** — every frame in the batch saved as individual file
-- ✅ **Accumulation mode** — existing files never deleted, sequential numbering continues
-- ✅ **Toggle per format** — enable/disable TIFF and EXR independently via node UI
-- ✅ **Safe EXR writing** — uses isolated subprocess to set `OPENCV_IO_ENABLE_OPENEXR=1` before cv2 loads, bypassing ComfyUI's already-initialized environment
-- ✅ **Auto cleanup** — temp files from EXR subprocess removed after each frame
-- ✅ **Trilingual console logs** — RU / UA / EN
+- ✅ **TIFF 16-bit** - `uint16`, zero compression (`IMWRITE_TIFF_COMPRESSION = 1`), full `0–65535` range
+- ✅ **EXR 32-bit float** - true HDR, `float32`, full linear light data preserved
+- ✅ **Full batch support** - every frame in the batch saved as individual file
+- ✅ **Accumulation mode** - existing files never deleted, sequential numbering continues
+- ✅ **Toggle per format** - enable/disable TIFF and EXR independently via node UI
+- ✅ **Safe EXR writing** - uses isolated subprocess to set `OPENCV_IO_ENABLE_OPENEXR=1` before cv2 loads, bypassing ComfyUI's already-initialized environment
+- ✅ **Auto cleanup** - temp files from EXR subprocess removed after each frame
+- ✅ **Trilingual console logs** - RU / UA / EN
 
 ---
 
@@ -113,7 +113,7 @@ To reset — manually clear `output/temp_svp/`.
 
 ## Why Subprocess for EXR?
 
-OpenCV requires `OPENCV_IO_ENABLE_OPENEXR=1` to be set **before** the library is imported. ComfyUI imports cv2 at startup — long before your node runs. Setting the env variable at runtime has no effect.
+OpenCV requires `OPENCV_IO_ENABLE_OPENEXR=1` to be set **before** the library is imported. ComfyUI imports cv2 at startup  long before your node runs. Setting the env variable at runtime has no effect.
 
 The solution: write a tiny isolated Python script and execute it via `subprocess.run()` using ComfyUI's own interpreter (`sys.executable`). The subprocess starts fresh, sets the variable first, then writes the EXR. Temp script and temp `.npy` data file are removed immediately after.
 
@@ -161,9 +161,9 @@ RU 🎞️🛠️Orakul Engine: Добавление батча (2 кадров)
 
 ## Who Is This For
 
-- **Stock photographers** — upload TIFF masters to Adobe Stock, Shutterstock, Getty
-- **Print & prepress** — 16-bit TIFF accepted directly, no conversion needed
-- **VFX / compositing** — EXR 32-bit for Nuke, DaVinci Resolve, Blender compositor
+- **Stock photographers** - upload TIFF masters to Adobe Stock, Shutterstock, Getty
+- **Print & prepress** - 16-bit TIFF accepted directly, no conversion needed
+- **VFX / compositing** - EXR 32-bit for Nuke, DaVinci Resolve, Blender compositor
 - **Archiving** — store master files with full data intact, re-export to any format later
 
 ---
@@ -184,9 +184,9 @@ Flux2 · ComfyUI · RTX 4090 · No quantization · No compromises
 
 ---
 
-## License
+## 📜 License
 
-MIT — use it, fork it, improve it.
+This project is licensed under the **MIT License**  free for personal and commercial use. See the [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://members.opensource.org/user/roman-nykonov) file for details.
 
 
 # русская версия  
@@ -194,7 +194,7 @@ MIT — use it, fork it, improve it.
 
 # ComfyUI-Orakul-SVP
 
-**Профессиональный экспорт из ComfyUI — PNG + TIFF 16-bit + EXR 32-bit float**
+**Профессиональный экспорт из ComfyUI - PNG + TIFF 16-bit + EXR 32-bit float**
 
 > Одна нода. Три формата. Без сжатия. Без компромиссов.  
 > Создано для Flux2 в нативном разрешении на серьёзном железе.
@@ -221,14 +221,14 @@ ComfyUI по умолчанию сохраняет PNG в 8 бит. Для ве�
 
 ## Возможности
 
-- ✅ **TIFF 16-bit** — `uint16`, нулевое сжатие (`IMWRITE_TIFF_COMPRESSION = 1`), полный диапазон `0–65535`
-- ✅ **EXR 32-bit float** — настоящий HDR, `float32`, линейные данные света сохранены полностью
-- ✅ **Полная поддержка batch** — каждый кадр батча сохраняется отдельным файлом
-- ✅ **Накопительный режим** — существующие файлы не удаляются, нумерация продолжается
-- ✅ **Раздельное управление** — TIFF и EXR включаются независимо в UI ноды
-- ✅ **Безопасная запись EXR** — изолированный subprocess устанавливает `OPENCV_IO_ENABLE_OPENEXR=1` до загрузки cv2, обходя уже инициализированную среду ComfyUI
-- ✅ **Автозачистка** — временные файлы EXR subprocess удаляются после каждого кадра
-- ✅ **Трёхязычные логи** — RU / UA / EN
+- ✅ **TIFF 16-bit** - `uint16`, нулевое сжатие (`IMWRITE_TIFF_COMPRESSION = 1`), полный диапазон `0–65535`
+- ✅ **EXR 32-bit float** - настоящий HDR, `float32`, линейные данные света сохранены полностью
+- ✅ **Полная поддержка batch** - каждый кадр батча сохраняется отдельным файлом
+- ✅ **Накопительный режим** - существующие файлы не удаляются, нумерация продолжается
+- ✅ **Раздельное управление** - TIFF и EXR включаются независимо в UI ноды
+- ✅ **Безопасная запись EXR** - изолированный subprocess устанавливает `OPENCV_IO_ENABLE_OPENEXR=1` до загрузки cv2, обходя уже инициализированную среду ComfyUI
+- ✅ **Автозачистка** - временные файлы EXR subprocess удаляются после каждого кадра
+- ✅ **Трёхязычные логи** - RU / UA / EN
 
 ---
 
@@ -302,7 +302,7 @@ KSampler → OrakulSVPNode → Save Image
 Прогон 3 (batch=1, только EXR):  ORAKUL_RAW_0004.exr
 ```
 
-Для сброса — вручную очистить папку `output/temp_svp/`.
+Для сброса - вручную очистить папку `output/temp_svp/`.
 
 ---
 
@@ -357,10 +357,10 @@ RU 🎞️🛠️Orakul Engine: Добавление батча (2 кадров)
 
 ## Для кого это
 
-- **Стоковые фотографы** — загружаете TIFF мастера на Adobe Stock, Shutterstock, Getty
+- **Стоковые фотографы** - загружаете TIFF мастера на Adobe Stock, Shutterstock, Getty
 - **Полиграфия** — TIFF 16-bit принимается напрямую в препресс без конвертации
-- **VFX / композитинг** — EXR 32-bit для Nuke, DaVinci Resolve, Blender compositor
-- **Архивирование** — храните мастера с полными данными, экспортируйте в любой формат позже
+- **VFX / композитинг** - EXR 32-bit для Nuke, DaVinci Resolve, Blender compositor
+- **Архивирование** - храните мастера с полными данными, экспортируйте в любой формат позже
 
 ---
 
@@ -375,14 +375,14 @@ RU 🎞️🛠️Orakul Engine: Добавление батча (2 кадров)
 
 ## Автор
 
-**Orakul Studio** — Chernihiv, Ukraine 🇺🇦  
+**Orakul Studio** - Chernihiv, Ukraine 🇺🇦  
 Flux2 · ComfyUI · RTX 4090 · No quantization · No compromises
 
 ---
 
-## Лицензия
+## 📜 License
 
-MIT — используй, форкай, улучшай.
+This project is licensed under the **MIT License**  free for personal and commercial use. See the [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://members.opensource.org/user/roman-nykonov) file for details.
 
 
 [Back to English / Наверх](#comfyui-orakul-svp)
